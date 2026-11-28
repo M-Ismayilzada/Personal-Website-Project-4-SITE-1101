@@ -159,6 +159,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .project-art-code { background: #e8dfd0; }
 .project-art-robotics { background: #e9ded1; }
 .project-image { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 7px; object-fit: cover; object-position: center; }
+.project-art-logic .project-image { background: #e4dccb; object-fit: contain; }
 .project-art-code .project-image, .project-art-robotics .project-image { filter: saturate(.72) sepia(.12); }
 .project-art-logic.has-placeholder > .project-image { visibility: hidden; }
 .project-image-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(140deg, #e1d8c6, #f0e9dc); }
