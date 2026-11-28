@@ -114,7 +114,7 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.06em; }
 .milestone-pin { position: absolute; top: -11px; left: -11px; z-index: 2; display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid var(--green); border-radius: 50%; background: #e8eee1; }
 .milestone-pin span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 .milestone-card { position: absolute; bottom: 122px; left: -38px; width: min(300px, 76vw); padding: 1.2rem 1.25rem 1.15rem; border: 1px solid rgb(29 39 36 / 8%); background: var(--surface); box-shadow: 0 12px 30px rgb(42 59 44 / 8%); }
-.milestone-four .milestone-card { right: -38px; left: auto; }
+.milestone-four .milestone-card { right: -38px; left: auto; margin-right: -64px; }
 .milestone-five .milestone-card { right: auto; left: -38px; }
 .card-icon { display: grid; width: 32px; height: 32px; margin-bottom: .9rem; place-items: center; border-radius: 50%; background: #eef2e8; color: var(--green); font-family: var(--font-display); font-size: .95rem; font-weight: 700; }
 .card-kicker { margin-bottom: .45rem; color: var(--green); font-size: .63rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
@@ -255,6 +255,7 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.06em; }
   .home-lower-intro { grid-column: auto; }
   .feature-card { min-height: 175px; }
   .milestone-card { width: 245px; }
+  .milestone-four .milestone-card { margin-right: -32px; }
   .project-meta { font-size: .56rem; }
   .site-footer { padding-inline: 16px; }
   .github-link { gap: .35rem; font-size: .69rem; }
