@@ -37,13 +37,13 @@ document.querySelectorAll(".profile-image").forEach((image) => {
   if (image.complete && image.naturalWidth === 0) showPlaceholder();
 });
 
-const portfolioImage = document.querySelector(".project-art-portfolio .project-image");
-const portfolioArt = document.querySelector(".project-art-portfolio");
+const logicGateImage = document.querySelector(".project-art-logic .project-image");
+const logicGateArt = document.querySelector(".project-art-logic");
 
-if (portfolioImage && portfolioArt) {
-  const showProjectFallback = () => portfolioArt.classList.add("has-placeholder");
-  portfolioImage.addEventListener("error", showProjectFallback);
-  if (portfolioImage.complete && portfolioImage.naturalWidth === 0) showProjectFallback();
+if (logicGateImage && logicGateArt) {
+  const showProjectFallback = () => logicGateArt.classList.add("has-placeholder");
+  logicGateImage.addEventListener("error", showProjectFallback);
+  if (logicGateImage.complete && logicGateImage.naturalWidth === 0) showProjectFallback();
 }
 
 const journey = document.querySelector("[data-journey]");
@@ -52,20 +52,27 @@ if (journey) {
   const stage = journey.querySelector(".journey-stage");
   const track = journey.querySelector("[data-journey-track]");
   const sky = journey.querySelector(".journey-sky");
+  const firstMilestone = journey.querySelector(".milestone-one");
+  const lastMilestone = journey.querySelector(".milestone-five");
   const avatar = journey.querySelector("[data-avatar]");
   const progressBar = journey.querySelector("[data-progress-bar]");
   const progressLabel = journey.querySelector("[data-progress-label]");
   const header = document.querySelector(".site-header");
   let travelDistance = 0;
+  let startTranslation = 0;
   let scrollStart = 0;
   let animationFrame = 0;
   let walkingTimer;
   let previousScrollY = window.scrollY;
 
   const updateJourneySize = () => {
-    if (!stage || !track) return;
+    if (!stage || !track || !firstMilestone || !lastMilestone) return;
 
-    travelDistance = Math.max(0, track.scrollWidth - stage.clientWidth);
+    const stageCenter = stage.clientWidth / 2;
+    const firstMilestonePosition = firstMilestone.offsetLeft;
+    const lastMilestonePosition = lastMilestone.offsetLeft;
+    startTranslation = stageCenter - firstMilestonePosition;
+    travelDistance = Math.max(0, lastMilestonePosition - firstMilestonePosition);
     const stageHeight = stage.clientHeight;
     journey.style.height = `${stageHeight + travelDistance}px`;
     scrollStart = journey.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0);
@@ -78,11 +85,12 @@ if (journey) {
       ? 0
       : Math.min(1, Math.max(0, (window.scrollY - scrollStart) / travelDistance));
 
-    if (track) track.style.transform = `translate3d(${-travelDistance * progress}px, 0, 0)`;
-    if (sky) sky.style.setProperty("--sky-drift", `${-travelDistance * progress * 0.18}px`);
+    const translation = startTranslation - travelDistance * progress;
+    if (track) track.style.transform = `translate3d(${translation}px, 0, 0)`;
+    if (sky) sky.style.setProperty("--sky-drift", `${(translation - startTranslation) * 0.18}px`);
     if (progressBar) progressBar.style.width = `${progress * 100}%`;
     if (progressLabel) {
-      const milestone = Math.min(5, Math.floor(progress * 4) + 1);
+      const milestone = Math.min(5, Math.round(progress * 4) + 1);
       progressLabel.textContent = `${String(milestone).padStart(2, "0")} / 05`;
     }
   };

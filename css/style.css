@@ -114,7 +114,8 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.06em; }
 .milestone-pin { position: absolute; top: -11px; left: -11px; z-index: 2; display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid var(--green); border-radius: 50%; background: #e8eee1; }
 .milestone-pin span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 .milestone-card { position: absolute; bottom: 122px; left: -38px; width: min(300px, 76vw); padding: 1.2rem 1.25rem 1.15rem; border: 1px solid rgb(29 39 36 / 8%); background: var(--surface); box-shadow: 0 12px 30px rgb(42 59 44 / 8%); }
-.milestone-five .milestone-card { right: -8px; left: auto; }
+.milestone-four .milestone-card { right: -38px; left: auto; }
+.milestone-five .milestone-card { right: auto; left: -38px; }
 .card-icon { display: grid; width: 32px; height: 32px; margin-bottom: .9rem; place-items: center; border-radius: 50%; background: #eef2e8; color: var(--green); font-family: var(--font-display); font-size: .95rem; font-weight: 700; }
 .card-kicker { margin-bottom: .45rem; color: var(--green); font-size: .63rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
 .milestone-card h2 { margin-bottom: .55rem; font-size: 1.22rem; letter-spacing: -.04em; }
@@ -162,24 +163,14 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.06em; }
 .project-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr .85fr; }
 .project-art { position: relative; display: grid; min-height: 280px; overflow: hidden; place-items: center; }
 .project-card-featured .project-art { min-height: 390px; }
-.project-art-portfolio { background: #dfe8da; }
+.project-art-logic { background: #dfe8da; }
 .project-art-code { background: #e5e3f2; }
 .project-art-robotics { background: #f0e2d6; }
 .project-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.project-art-portfolio.has-placeholder > .project-image { visibility: hidden; }
+.project-art-logic.has-placeholder > .project-image { visibility: hidden; }
 .project-image-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(140deg, #d9e7d9, #eee9d9); }
-.project-art-portfolio.has-placeholder .project-image-fallback { display: flex; }
-.browser-window { position: relative; width: 69%; max-width: 450px; height: 74%; overflow: hidden; border: 1px solid rgb(31 47 38 / 14%); border-radius: 7px; background: #fffefa; box-shadow: 0 22px 50px rgb(40 60 43 / 18%); transform: rotate(-3deg); }
-.browser-dots { position: absolute; top: 12px; left: 14px; display: flex; gap: 4px; }
-.browser-dots i { width: 6px; height: 6px; border-radius: 50%; background: #e58b71; }.browser-dots i:nth-child(2) { background: #e3c677; }.browser-dots i:nth-child(3) { background: #7caa8c; }
-.browser-address { position: absolute; top: 10px; right: 15px; width: 50%; height: 10px; border-radius: 8px; background: #f1f0eb; }
-.browser-content { position: absolute; inset: 42px 10%; }
-.browser-kicker { display: block; color: #788b72; font-size: .48rem; font-weight: 700; letter-spacing: .12em; }
-.browser-heading { display: block; margin-top: 9px; color: #23332a; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 3.3rem); font-weight: 600; letter-spacing: -.07em; line-height: .97; }
-.browser-lines { display: grid; gap: 6px; width: 48%; margin-top: 14px; }.browser-lines i { height: 4px; border-radius: 5px; background: #dfe4da; }.browser-lines i:last-child { width: 70%; }
-.browser-portrait { position: absolute; right: 0; bottom: -20px; width: 34%; height: 73%; border-radius: 50% 50% 0 0; background: #819984; }
-.browser-portrait::before { position: absolute; top: 9%; left: 50%; width: 49%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #bf8d6f; content: ""; }
-.browser-accent { position: absolute; bottom: 7px; left: 0; width: 26%; height: 7px; background: var(--lime); }
+.project-art-logic.has-placeholder .project-image-fallback { display: flex; }
+.project-image-fallback svg { width: 100%; height: 100%; }
 .art-index { position: absolute; right: 17px; bottom: 14px; z-index: 2; color: rgb(29 39 36 / 55%); }
 .project-details { padding: 1.45rem 1.55rem 1.6rem; }
 .project-card-featured .project-details { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 4vw, 3.3rem); }
@@ -234,6 +225,8 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.06em; }
   .journey-stage { height: min(680px, calc(100svh - var(--header-height))); min-height: 520px; }
   .journey-track { width: max(1900px, 230vw); }
   .milestone-card { left: -27px; width: min(270px, 76vw); padding: 1rem; }
+  .milestone-four .milestone-card { right: -27px; left: auto; }
+  .milestone-five .milestone-card { right: auto; left: -27px; }
   .milestone-one { left: 5%; }.milestone-two { left: 28%; }.milestone-three { left: 51%; }.milestone-four { left: 74%; }.milestone-five { left: 96%; }
   .milestone-index { font-size: .56rem; }
   .milestone-card h2 { font-size: 1.08rem; }
