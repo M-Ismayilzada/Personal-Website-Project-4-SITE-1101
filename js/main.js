@@ -28,15 +28,6 @@ document.querySelectorAll("[data-current-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-document.querySelectorAll(".profile-image").forEach((image) => {
-  const frame = image.closest(".portrait-frame");
-  if (!frame) return;
-
-  const showPlaceholder = () => frame.classList.add("has-placeholder");
-  image.addEventListener("error", showPlaceholder);
-  if (image.complete && image.naturalWidth === 0) showPlaceholder();
-});
-
 const logicGateImage = document.querySelector(".project-art-logic .project-image");
 const logicGateArt = document.querySelector(".project-art-logic");
 

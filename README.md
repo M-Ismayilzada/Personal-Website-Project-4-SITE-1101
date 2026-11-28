@@ -13,7 +13,7 @@ index.html          Home
 about.html          Learning journey
 projects.html       Project cards
 css/style.css       Shared layout, responsive styles, and avatar animation
-js/main.js          Navigation, image fallbacks, and journey scrolling
+js/main.js          Navigation, project-image fallback, and journey scrolling
 images/             Profile and project artwork
 ```
 
@@ -21,8 +21,8 @@ The About journey uses the mouse wheel or regular page scrolling to move its lan
 
 ## Personalize before publishing
 
-- Replace `images/profile.jpg` with a portrait. If it is missing, the home page shows a photo prompt instead of a broken image.
-- Replace `images/project1.png` with a photo of the breadboard logic gates circuit. The Hour of Code and robotics cards use the editable artwork in `images/project2.svg` and `images/project3.svg`.
+- The Home page uses `images/profile.jpg` for the student portrait.
+- The Projects page uses `images/project1.png` for the hardware logic gates circuit, `images/project2.jpg` for the Hour of Code workshop, and `images/project3.jpg` for the LEGO Mindstorms EV3 line-following robot.
 - Update the first-person descriptions and course notes to match your own experience.
 - The footer links to this repository: `M-Ismayilzada/Personal-Website-Project-4-SITE-1101`. Update that URL if you publish the site under a different repository.
 

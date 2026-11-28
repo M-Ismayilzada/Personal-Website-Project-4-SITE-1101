@@ -56,15 +56,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .portrait-wrap { position: relative; justify-self: center; width: min(100%, 400px); padding: 0 20px 20px 0; }
 .portrait-frame { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; background: #e6dece; }
 .portrait-frame::after { position: absolute; inset: 12px -12px -12px 12px; z-index: -1; border: 1px solid var(--gold); content: ""; }
-.profile-image { width: 100%; height: 100%; object-fit: cover; }
-.profile-placeholder { position: absolute; inset: 0; display: none; overflow: hidden; background: #e5dfd1; }
-.portrait-frame.has-placeholder .profile-image { display: none; }
-.portrait-frame.has-placeholder .profile-placeholder { display: block; }
-.placeholder-sun { position: absolute; top: 15%; right: 14%; width: 70px; aspect-ratio: 1; border-radius: 50%; background: #c9b98f; }
-.placeholder-person { position: absolute; bottom: 18%; left: 50%; width: 54%; height: 50%; transform: translateX(-50%); border-radius: 46% 46% 0 0; background: #536b59; }
-.placeholder-person::before { position: absolute; top: -45%; left: 50%; width: 49%; aspect-ratio: 1; transform: translateX(-50%); border: 5px solid #392e27; border-radius: 50%; background: #bb8b6c; content: ""; }
-.placeholder-person span { position: absolute; top: -46%; left: 50%; width: 53%; height: 20%; transform: translateX(-50%); border-radius: 55% 55% 10% 10%; background: #392e27; }
-.placeholder-label { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px; background: rgb(44 36 30 / 82%); color: white; font-size: .76rem; line-height: 1.5; text-align: center; }
+.profile-image { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .portrait-caption { position: absolute; right: 0; bottom: -7px; color: var(--muted); font-size: .71rem; }
 .decorative-star { position: absolute; top: -22px; left: -28px; color: var(--gold); font-size: 3.2rem; }
 
@@ -161,12 +153,12 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 1.5rem; padding-block: 2rem 4rem; }
 .project-card { overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .project-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr .85fr; }
-.project-art { position: relative; display: grid; min-height: 280px; overflow: hidden; place-items: center; }
-.project-card-featured .project-art { min-height: 390px; }
+.project-art { position: relative; display: grid; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: 8px; }
+.project-card-featured .project-art { min-height: 0; }
 .project-art-logic { background: #e4dccb; }
 .project-art-code { background: #e8dfd0; }
 .project-art-robotics { background: #e9ded1; }
-.project-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-image { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 7px; object-fit: cover; object-position: center; }
 .project-art-code .project-image, .project-art-robotics .project-image { filter: saturate(.72) sepia(.12); }
 .project-art-logic.has-placeholder > .project-image { visibility: hidden; }
 .project-image-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(140deg, #e1d8c6, #f0e9dc); }
@@ -238,7 +230,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
   .about-outro { padding-block: 70px 80px; }
   .projects-grid { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 1.2rem; }
   .project-card-featured { grid-column: auto; display: block; }
-  .project-art, .project-card-featured .project-art { min-height: 280px; }
+  .project-art, .project-card-featured .project-art { min-height: 0; }
   .project-card-featured .project-details { padding: 1.35rem 1.2rem 1.5rem; }
   .projects-note { flex-wrap: wrap; margin-bottom: 60px; padding: 1rem; }
   .projects-note p { flex-basis: calc(100% - 45px); }
