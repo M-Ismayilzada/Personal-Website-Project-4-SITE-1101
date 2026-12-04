@@ -105,16 +105,18 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .milestone-index { position: absolute; top: -42px; left: 0; width: max-content; color: var(--muted); font-size: .62rem; font-weight: 700; letter-spacing: .12em; }
 .milestone-pin { position: absolute; top: -11px; left: -11px; z-index: 2; display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid var(--green); border-radius: 50%; background: #e9e1d3; }
 .milestone-pin span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-.milestone-card { position: absolute; bottom: 122px; left: -38px; width: min(300px, 76vw); padding: 1.2rem 1.25rem 1.15rem; border: 1px solid rgb(44 36 30 / 12%); background: var(--surface); box-shadow: 0 10px 24px rgb(44 36 30 / 5%); }
-.milestone-four .milestone-card { right: -38px; bottom: 0; left: auto; margin-right: -64px; }
+.milestone-card { position: absolute; bottom: 117px; left: -38px; width: min(300px, 76vw); padding: .6rem .7rem; border: 1px solid rgb(44 36 30 / 12%); background: var(--surface); box-shadow: 0 10px 24px rgb(44 36 30 / 5%); }
+.milestone-four .milestone-card { right: auto; bottom: 117px; left: 50%; transform: translateX(-50%); }
 .milestone-five .milestone-card { right: auto; left: -38px; }
-.milestone-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: .75rem 0; }
-.milestone-photo { width: 100%; height: 150px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
-.card-icon { display: grid; width: 32px; height: 32px; margin-bottom: .9rem; place-items: center; border-radius: 50%; background: #e6dece; color: var(--green); font-family: var(--font-display); font-size: .95rem; font-weight: 700; }
-.card-kicker { margin-bottom: .45rem; color: var(--green); font-size: .63rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-.milestone-card h2 { margin-bottom: .55rem; font-size: 1.22rem; letter-spacing: -.04em; }
-.milestone-card > p:not(.card-kicker) { margin-bottom: .9rem; color: var(--muted); font-size: .76rem; line-height: 1.65; }
-.milestone-tag { display: inline-block; padding: .35rem .5rem; background: #e6dece; color: var(--green); font-size: .62rem; font-weight: 700; }
+.milestone-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 .45rem; }
+.milestone-photos-single { grid-template-columns: 1fr; }
+.milestone-photo { display: block; width: 100%; height: 64px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
+.milestone-one .milestone-photo { padding: .4rem; background: #faf7f2; object-fit: contain; object-position: center; }
+.milestone-four .milestone-photo { height: 140px; object-position: center 20%; }
+.card-kicker { margin-bottom: .2rem; color: var(--green); font-size: .55rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.milestone-card h2 { margin-bottom: .3rem; font-size: 1.04rem; letter-spacing: -.04em; line-height: 1.15; }
+.milestone-card > p:not(.card-kicker) { margin-bottom: .45rem; color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.milestone-tag { display: inline-block; padding: .25rem .4rem; background: #e6dece; color: var(--green); font-size: .55rem; font-weight: 700; }
 .journey-avatar { position: absolute; z-index: 5; top: 60.5%; left: 50%; width: 70px; height: 112px; transform: translate(-50%, -91%); }
 .avatar-shadow { position: absolute; right: 4px; bottom: 0; left: 4px; height: 10px; border-radius: 50%; background: rgb(44 36 30 / 16%); }
 .avatar-person { position: absolute; inset: 0 7px 8px; }
@@ -153,7 +155,8 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .project-summary { display: flex; align-items: center; gap: .9rem; margin-top: 2.7rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
 .summary-dot { color: var(--gold); font-size: 1rem; }
 .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 1.5rem; padding-block: 2rem 4rem; }
-.project-card { overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.project-card { overflow: hidden; border: 1px solid var(--line); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.project-card:hover, .project-card:focus-within { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 12px 30px rgb(166 138 86 / 20%), 0 4px 12px rgb(45 71 57 / 10%); }
 .project-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr .85fr; }
 .project-art { position: relative; display: grid; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: 8px; }
 .project-card-featured .project-art { min-height: 0; }
@@ -167,6 +170,10 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .project-image-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(140deg, #e1d8c6, #f0e9dc); }
 .project-art-logic.has-placeholder .project-image-fallback { display: flex; }
 .project-image-fallback svg { width: 100%; height: 100%; filter: saturate(.78) sepia(.12); }
+.project-video-link { position: absolute; z-index: 3; bottom: 16px; left: 50%; display: inline-flex; align-items: center; gap: .45rem; padding: .65rem .9rem; border: 1px solid rgb(245 240 230 / 70%); border-radius: 2px; background: rgb(45 71 57 / 94%); color: #faf7f2; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-decoration: none; opacity: 0; transform: translate(-50%, 8px); transition: opacity .2s ease, transform .2s ease, background-color .2s ease; }
+.project-card:hover .project-video-link, .project-card:focus-within .project-video-link { opacity: 1; transform: translate(-50%, 0); }
+.project-video-link:hover { background: var(--ink); }
+.project-video-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; opacity: 1; transform: translate(-50%, 0); }
 .art-index { position: absolute; right: 17px; bottom: 14px; z-index: 2; color: rgb(44 36 30 / 62%); }
 .project-details { padding: 1.45rem 1.55rem 1.6rem; }
 .project-card-featured .project-details { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 4vw, 3.3rem); }
@@ -220,8 +227,12 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
   .scroll-hint { margin-top: 1.6rem; }
   .journey-stage { height: min(680px, calc(100svh - var(--header-height))); min-height: 520px; }
   .journey-track { width: max(1900px, 230vw); }
-  .milestone-card { left: -27px; width: min(270px, 76vw); padding: 1rem; }
-  .milestone-four .milestone-card { right: -27px; bottom: -24px; left: auto; }
+  .milestone-card { left: -27px; width: min(270px, 76vw); padding: .55rem .65rem; }
+  .milestone-photo { height: 48px; }
+  .milestone-four .milestone-photo { height: 110px; }
+  .milestone-card h2 { font-size: .96rem; }
+  .milestone-card > p:not(.card-kicker) { font-size: .62rem; line-height: 1.35; }
+  .milestone-four .milestone-card { right: auto; bottom: 108px; left: 50%; }
   .milestone-five .milestone-card { right: auto; left: -27px; }
   .milestone-one { left: 5%; }.milestone-two { left: 28%; }.milestone-three { left: 51%; }.milestone-four { left: 74%; }.milestone-five { left: 96%; }
   .milestone-index { font-size: .56rem; }
@@ -244,6 +255,10 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
   .footer-year { grid-column: 2; grid-row: 2; justify-self: end; }
 }
 
+@media (hover: none) {
+  .project-video-link { opacity: 1; transform: translate(-50%, 0); }
+}
+
 @media (max-width: 390px) {
   .page-shell { width: calc(100% - 32px); }
   .site-header { padding-inline: 16px; }
@@ -251,14 +266,14 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
   .home-lower-intro { grid-column: auto; }
   .feature-card { min-height: 175px; }
   .milestone-card { width: 245px; }
-  .milestone-four .milestone-card { margin-right: -32px; }
   .project-meta { font-size: .56rem; }
   .site-footer { padding-inline: 16px; }
   .github-link { gap: .35rem; font-size: .69rem; }
 }
 
-@media (max-width: 760px) and (max-height: 650px) {
-  .milestone-four .milestone-card { bottom: -120px; }
+@media (max-height: 650px) {
+  .milestone-four .milestone-photo { height: 108px; }
+  .milestone-four .milestone-card { bottom: 108px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
